@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    width:350px;
+}
+
+h1{
+    font-size:80px;
+    margin-bottom:30px;
+    color:#243b55;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#Increase{
+    background:#28a745;
+    color:white;
+}
+
+#Increase:hover{
+    background:#1e7e34;
+    transform:scale(1.1);
+}
+
+#Decrease{
+    background:#dc3545;
+    color:white;
+}
+
+#Decrease:hover{
+    background:#b02a37;
+    transform:scale(1.1);
+}
+
+#Reset{
+    background:#007bff;
+    color:white;
+}
+
+#Reset:hover{
+    background:#0056b3;
+    transform:scale(1.1);
+}
+</style>
+<body>
+
+        <div class="container">
+    <button id="Increase">Increase</button>
+    <button id="Decrease">Decrease</button>
+    <button id="Reset">Reset</button>
+    <h1>0</h1>
+    </div>
+</body>
+<script>
+let count=0
+let btn1=document.getElementById("Increase")
+let btn2=document.getElementById("Decrease")
+let btn3=document.getElementById("Reset")
+
+let text=document.querySelector("h1")
+
+btn1.addEventListener("click",function(){
+    count++
+    text.textContent=count
+})
+btn2.addEventListener("click",function(){
+    count--
+    text.textContent=count
+})
+btn3.addEventListener("click",function(){
+    count=0
+    text.textContent=count
+})
+</script>
+</html>

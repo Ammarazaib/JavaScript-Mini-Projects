@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+*{    margin:0;    padding:0;    box-sizing:border-box;    font-family:Arial, Helvetica, sans-serif;}body{    height:100vh;    display:flex;    flex-direction:column;    justify-content:center;    align-items:center;    background:linear-gradient(135deg,#1f1c2c,#928dab);    gap:20px;}/* input styling */input{    width:280px;    padding:14px 16px;    border:none;    outline:none;    border-radius:12px;    font-size:18px;    background:rgba(255,255,255,0.9);    box-shadow:0 0 15px rgba(0,0,0,0.3);    transition:0.3s;}input:focus{    transform:scale(1.05);    box-shadow:0 0 20px cyan;}/* button styling */button{    padding:14px 20px;    border:none;    border-radius:12px;    font-size:18px;    font-weight:bold;    cursor:pointer;    background:linear-gradient(45deg,cyan,#00bfff);    color:black;    box-shadow:0 0 15px cyan;    transition:0.3s;}button:hover{    transform:scale(1.1);    background:white;}/* output text */h3{    margin-top:20px;    padding:20px 30px;    color:white;    font-size:24px;    text-align:center;    background:rgba(0,0,0,0.3);    border:2px solid cyan;    border-radius:15px;    box-shadow:0 0 25px cyan;    min-width:300px;    animation:fade 0.5s ease;}/* animation */@keyframes fade{    from{        opacity:0;        transform:translateY(20px);    }    to{        opacity:1;        transform:translateY(0);    }}
+</style>
+<body>
+    <input type="text" placeholder="Enter city name">
+    <button>Get Weather</button>
+    <h3></h3>
+</body>
+<script>
+let input=document.querySelector("input")
+let btn=document.querySelector("button")
+let text=document.querySelector("h3")
+btn.addEventListener("click",()=>{
+    let cityName=input.value
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=560dc8bfa2794a7872a2c953177e7dd9&units=metric`)
+    .then(response=>response.json())
+    .then(data=>{
+       console.log(data.main.tem)
+        text.textContent=`current temperature of ${cityName} is${data.main.temp}°C`
+    })
+})  
+</script>
+</html>

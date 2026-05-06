@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:80px;
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+h1{
+    color:white;
+    font-size:50px;
+    margin-bottom:25px;
+    text-shadow:0 0 15px cyan;
+}
+
+input{
+    width:300px;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:18px;
+    margin-right:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+button{
+    padding:15px 22px;
+    border:none;
+    border-radius:12px;
+    background:rgb(0, 149, 255);
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px rgb(30, 66, 119);
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:white;
+}
+
+ol{
+    margin-top:35px;
+    width:380px;
+}
+
+li{
+    background:white;
+    color:black;
+    padding:15px;
+    margin-top:15px;
+    border-radius:12px;
+    font-size:20px;
+    list-style-position:inside;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    animation:slide 0.4s ease;
+}
+
+@keyframes slide{
+    from{
+        opacity:0;
+        transform:translateX(-40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}x
+</style>
+<body>
+    
+     
+</body>
+</html>
+
+<script>
+   
+//c==reate h1
+let head=document.createElement("h1")
+head.textContent="To do list"
+document.body.appendChild(head)
+console.log(head)
+//create input
+let input=document.createElement('input')
+input.type="text"
+input.value=""
+document.body.appendChild(input)
+console.log(input)
+//create button
+let btn=document.createElement("button")
+btn.textContent="add➕"
+document.body.appendChild(btn)
+//createlist
+let list=document.createElement("ol")
+document.body.appendChild(list)
+btn.addEventListener('click',function(){
+let item=document.createElement("li")
+item.textContent=input.value
+ input.value = ""
+list.appendChild(item)
+input.value=""
+})
+</script>
